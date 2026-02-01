@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter-1 Scene 01</title>
+  <link rel="stylesheet" href="../../css/dialogue.css">
+</head>
+
+<body class="fade-in-page">
+
+  <div class="fade-overlay" id="fadeOverlay"></div>
+
+
+  <div class="scene-bg">
+    <!-- IMAGE BACKGROUND (default) -->
+    <!--
+    <img src="../../assets/images/Ch1-01.jpg" alt="Scene background">
+    -->
+
+    <!-- VIDEO BACKGROUND (use when needed) -->
+    <video autoplay muted loop playsinline>
+      <source src="../../assets/videos/Ch1-01.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+
+    <div class="vignette"></div>
+  </div>
+
+  <section class="dialogue-wrapper">
+    <!-- Potrait image -->
+    <!-- <div class="portrait-container">
+      <div class="portrait-glow"></div>
+      <div class="portrait-inner">
+        <img src="../../assets/images/Aliapotrait.jpg" alt="Character portrait">
+      </div>
+    </div> -->
+
+    <div class="dialogue-box">
+      <div class="corner-acc top-left"></div>
+      <div class="corner-acc bottom-right"></div>
+
+      <div class="dialogue-content">
+        <div class="nameplate-wrapper">
+          <div class="nameplate">
+            <span class="name-text">ALIA cutie</span>
+          </div>
+        </div>
+
+        <div class="text-container">
+          <div class="dialogue-text" id="dialogueText" data-text="In a world of constant change, be the Dhruv—the one star that never shifts and always leads the way. 
+               Please, follow my lead.">
+          </div>
+        </div>
+
+        <div class="dialogue-controls">
+          <button class="dlg-btn next" id="nextSceneBtn">
+            <span class="btn-text">Next</span>
+            <span class="btn-icon">▶</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const textElement = document.getElementById("dialogueText");
+    const fullText = textElement.dataset.text;
+    const nextBtn = document.getElementById("nextSceneBtn");
+    nextBtn.classList.add("disabled"); // 🔒 disable Next at start
+    const fadeOverlay = document.getElementById("fadeOverlay");
+    let index = 0;
+
+    textElement.classList.add("typing");
+
+    function typeWriter() {
+      if (index < fullText.length) {
+        textElement.innerHTML += fullText[index] === "\n" ? "<br>" : fullText[index];
+        index++;
+        setTimeout(typeWriter, 30);
+      } else {
+        textElement.classList.remove("typing");
+        textElement.classList.add("done");
+        nextBtn.classList.remove("disabled"); 
+      }
+    }
+
+
+    // Cinematic Redirect
+    nextBtn.addEventListener("click", () => {
+      fadeOverlay.classList.add("active");
+      setTimeout(() => {
+        window.location.href = "scene-02.html";
+      }, 800);
+    });
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(typeWriter, 800);
+    });
+    document.addEventListener("keydown", (e) => {
+      // Next dialogue / scene
+      if (e.key === "ArrowRight" && !nextBtn.classList.contains("disabled")) {
+        nextBtn.click();
+      }
+
+      // (Optional – future use)
+      // Previous dialogue / scene
+      if (e.key === "ArrowLeft") {
+        // prevBtn.click();  // enable later if needed
+      }
+    });
+  </script>
+</body>
+
+</html>
